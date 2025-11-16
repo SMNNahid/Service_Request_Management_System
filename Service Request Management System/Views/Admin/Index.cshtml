@@ -1,0 +1,24 @@
+﻿@model IEnumerable<ComplaintMVC.Models.Complaint>
+@{
+    var s = ViewBag.Stats;
+}
+<h2>Admin Dashboard</h2>
+
+<div>
+    <b>Pending:</b> @s.Pending &nbsp; <b>In Progress:</b> @s.InProgress &nbsp; <b>Resolved:</b> @s.Resolved &nbsp; <b>Total:</b> @s.Total
+</div>
+
+<table class="table table-striped">
+    <tr><th>User</th><th>Title</th><th>Category</th><th>Status</th><th>Created</th><th>Action</th></tr>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.User.Name</td>
+            <td>@c.Title</td>
+            <td>@c.Category.Name</td>
+            <td>@c.Status</td>
+            <td>@c.CreatedDate.ToString("g")</td>
+            <td><a class="btn btn-sm btn-primary" href="@Url.Action("Edit","Admin", new { id = c.ComplaintId })">Edit</a></td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,23 @@
+﻿@model ComplaintMVC.Models.Complaint
+@{
+    ViewBag.Title = "Submit Complaint";
+}
+<h2>Submit Complaint</h2>
+
+@using (Html.BeginForm("Create", "Complaint", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        @Html.LabelFor(m => m.Title)
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.CategoryId, "Category")
+        @Html.DropDownListFor(m => m.CategoryId, (SelectList)ViewBag.Categories, "Select Category", new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Description)
+        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 5 })
+    </div>
+    <button class="btn btn-primary">Submit</button>
+}

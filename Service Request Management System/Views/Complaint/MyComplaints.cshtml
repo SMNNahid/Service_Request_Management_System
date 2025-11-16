@@ -1,0 +1,19 @@
+﻿@model IEnumerable<ComplaintMVC.Models.Complaint>
+@{
+    ViewBag.Title = "My Complaints";
+}
+<h2>My Complaints</h2>
+
+<table class="table table-bordered">
+    <tr><th>Title</th><th>Category</th><th>Status</th><th>Created</th><th>Action</th></tr>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Title</td>
+            <td>@c.Category.Name</td>
+            <td>@c.Status</td>
+            <td>@c.CreatedDate.ToString("g")</td>
+            <td><a class="btn btn-sm btn-info" href="@Url.Action("Details","Complaint", new { id = c.ComplaintId })">View</a></td>
+        </tr>
+    }
+</table>
